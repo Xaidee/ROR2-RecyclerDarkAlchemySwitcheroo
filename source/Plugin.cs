@@ -17,6 +17,7 @@ namespace RDAS;
 public class ModPlugin : BaseUnityPlugin
 {
     private static ConfigEntry<bool> _enableRecyclingHexes;
+    private static ConfigEntry<bool> _nerfRecycledOutputs;
 
     private static readonly GameObject RecyclerBadIndicatorPrefab = Addressables
         .LoadAssetAsync<GameObject>(RoR2BepInExPack.GameAssetPathsBetter.RoR2_Base_Recycle.RecyclerBadIndicator_prefab)
@@ -38,6 +39,8 @@ public class ModPlugin : BaseUnityPlugin
 
         _enableRecyclingHexes = Config.Bind("Recycler Dark Alchemy Switcheroo", "EnableRecyclingHexes", false,
             "Allows Recyclers to recycle Hexes into white items like base game's Dark Alchemy does.");
+        _nerfRecycledOutputs = Config.Bind("Recycler Dark Alchemy Switcheroo", "NerfRecycledOutputs", false,
+            "Should Recycler only output one item instead of two (nerf).");
 
         var rootPath = Path.GetDirectoryName(Info.Location)!;
         
@@ -70,7 +73,7 @@ public class ModPlugin : BaseUnityPlugin
         var darkAlchemy = DLC4Content.Items.PageUpgradeItem;
 
         recycler.pickupToken = "EQUIPMENT_RDAS_RECYCLER_PICKUP";
-        recycler.descriptionToken = "EQUIPMENT_RDAS_RECYCLER_DESC";
+        recycler.descriptionToken = _nerfRecycledOutputs.Value ? "EQUIPMENT_RDAS_RECYCLER_NERF" : "EQUIPMENT_RDAS_RECYCLER_DESC";
 
         darkAlchemy.pickupToken = "CURSEDBOOK_SPELL_RDAS_DARKALCHEMY_PICKUP";
         darkAlchemy.descriptionToken = isQualityLoaded ? "CURSEDBOOK_SPELL_RDAS_DARKALCHEMY_DESC_QUALITY" : "CURSEDBOOK_SPELL_RDAS_DARKALCHEMY_DESC";
@@ -135,7 +138,8 @@ public class ModPlugin : BaseUnityPlugin
         pickupController.ForcePickupDisplayUpdate();
         var createPickupInfo = new GenericPickupController.CreatePickupInfo
             { pickup = result, position = pickupController.transform.position, recycled = true };
-        GenericPickupController.CreatePickup(in createPickupInfo);
+        if (!_nerfRecycledOutputs.Value)
+            GenericPickupController.CreatePickup(in createPickupInfo);
         self.InvalidateCurrentTarget();
         return true;
     }

@@ -1,6 +1,6 @@
 {
   "name": "RecyclerDarkAlchemySwitcheroo",
-  "version_number": "1.1.0",
+  "version_number": "1.1.1",
   "website_url": "https://github.com/Xaidee/ROR2-RecyclerDarkAlchemySwitcheroo",
   "description": "Swaps Recycler and Dark Alchemy's functionality with each other.",
   "dependencies": [
