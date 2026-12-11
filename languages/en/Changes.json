@@ -1,6 +1,6 @@
 {
   "strings": {
-    "EQUIPMENT_RDAS_RECYCLER_PICKUP": "Recycle items.",
+    "EQUIPMENT_RDAS_RECYCLER_PICKUP": "Downgrade items.",
     "EQUIPMENT_RDAS_RECYCLER_DESC": "<style=cIsUtility>Recycles</style> a targeted Item into two Items of a <style=cIsUtility>lesser tier</style>. <style=cStack>Recycled items can't be recycled again.</style>",
     "EQUIPMENT_RDAS_RECYCLER_DESC_NERF": "<style=cIsUtility>Recycles</style> a targeted Item into a <style=cIsUtility>lesser tier</style>. <style=cStack>Recycled items can't be recycled again.</style>",
     

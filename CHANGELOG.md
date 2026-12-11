@@ -1,6 +1,7 @@
 # 1.1.1
- - Configurable nerf (disabled by default for now)
-   + Added a config option for reducing Recycler's outputs to just one item instead of two.
+ - Nerfed Recycler, can be reverted via configuration.
+   + Added a config option for reducing Recycler's outputs to just one item instead of two (enabled by default).
+ - Changed Recycler's pickup description to "Downgrade items."
 
 # 1.1.0
  - Rebalance behaviour:
